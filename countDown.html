@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count Down New Year</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+            text-shadow: 2px 2px 8px #000000;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ffffffcc;
+        }
+
+        h2#countdown {
+            font-size: 4rem;
+            background-color: #ffcc00;
+            color: #141e30;
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        h2#countdown:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1>New Year Countdown</h1>
+        <p>Time left until New Year</p>
+
+        <h2 id="countdown">00:00:00:00</h2>
+    </div>
+
+
+</body>
+    <script>
+        function updateCountdown() {
+            const today = new Date();
+            const newYear = new Date('January 01, 2025 00:00:00');
+            const diff = newYear - today;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor(diff / (1000 * 60 * 60) % 24);
+            let minutes = Math.floor(diff / (1000 * 60) % 60);
+            let seconds = Math.floor(diff / 1000 % 60);
+
+            if (days < 10) {
+                days = '0' + days;
+            }
+            if (hours < 10) {
+                hours = '0' + hours;
+            }
+            if (minutes < 10) {
+                minutes = '0' + minutes;
+            }
+            if (seconds < 10) {
+                seconds = '0' + seconds;
+            }
+
+            const countdown =  days + 'D : ' + hours + 'H : ' + minutes + 'm : ' + seconds + 's';
+            document.getElementById('countdown').innerText = countdown;
+        }
+
+       setInterval(updateCountdown, 1000);
+
+    </script>
+</html>

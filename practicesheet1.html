@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="box">This is a box</div>
+    <button id="toggle-btn">Toggle Highlight</button>
+
+    <div id="removed" >hola amigos
+    <p>hola amigos</p>
+    </div>
+
+    <div id="list-container"></div>
+
+    <div id="update-text">This is a text</div>
+<div id="update-text">This is a text</div>
+    <div id="update-text">This is a text</div>
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+        <li>Item 5</li>
+    </ul>
+    <div id="popup-box">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae perspiciatis cumque dicta atque, nam ratione placeat aliquid debitis assumenda beatae laudantium eaque quam animi quis ipsa suscipit distinctio laborum sint.</p>
+        <button id="close-popup">Close</button>
+    </div>
+    <div id="table-container"></div>
+    <button id="submit-btn">Subbbmit</button>
+    <h2 id="dynamic-title">Dynamic Title</h2>
+    <input type="text" id="title-input">
+    <div id="countdown">10</div>
+    <button id="open-modal">Open Modal</button>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>This is a simple modal pop-up!</p>
+        </div>
+    </div>
+    <div id="todo">
+        <input type="text" id="todo-input" />
+        <button id="add">Add</button>
+    </div>
+</body>
+<!-- <script src="figma.js"> -->
+    <script>
+        // const box = document.querySelector('.box');
+        // let toggleButton = document.getElementById('toggle-btn');
+        // let boxElement = document.querySelector('.box');
+
+        // function toggleHighlight() {
+        //     toggleButton.addEventListener('click', () => {
+        //         if (boxElement) {
+        //             boxElement.classList.toggle('highlight');
+        //         }
+        //     });
+        // }
+
+        // toggleHighlight();
+
+        // //removing a child
+        // const a = document.querySelector('#removed')
+        // const c = document.querySelector('#removed').children.item(0)
+        // a.removeChild(c)
+
+        // //creating a list dynamically
+        // function createList() {
+        //     let container = document.getElementById('list-container');
+        //     if (container) {
+        //         let ul = document.createElement('ul');
+        //         for (let i = 1; i <= 5; i++) {
+        //             let li = document.createElement('li');
+        //             li.textContent = Item ${i};
+        //             ul.appendChild(li);
+        //         }
+        //         container.appendChild(ul);
+        //     }
+        // }
+
+        // createList();
+
+        // //update multiple elements
+
+        // let update = document.querySelectorAll('#update-text')
+        // function li(){
+        //     update.forEach((element) => {
+        //         element.innerText = 'updated'
+        //     })
+        // }
+        // li();
+
+        // //Event delegattion
+
+        // let cliv = document.getElementById('list').children.item(0);
+        // let parentNode = document.getElementById('list')
+
+
+        // // function hr ek child wale node me el dalega
+
+        // // function child func return krega , parametter me index lega
+
+        // function parent(){
+        //     let nodes = parentNode.children
+        //     let size = nodes.length
+        //     console.log(nodes)
+        //     console.log(size)
+        //     for (let i=0; i<size; i++) {
+        //         let childNode = nodes[i]
+        //         let shownText = childNode.childNodes[0].data
+        //         // console.log(shownText)
+        //         childNode.addEventListener('click', (e) => {
+        //             console.log(shownText)
+        //         })
+        //     }
+        // }
+        // parent();
+
+        // // document.getElementById('list').addEventListener('click', function(event) {
+        // //     if (event.target && event.target.nodeName === 'LI') {
+        // //         console.log('List item clicked!');
+        // //     }
+        // // });
+        // // close pop up box
+
+        // let clo = document.getElementById('popup-box')
+        //  let button = document.getElementById('close-popup')
+
+        // function closed(){
+        //     button.addEventListener('click' , (e)=>{
+        //         // if(clo){
+        //             clo.style.display = 'none'
+
+        //         // }
+        //     })
+        // }
+
+        // closed();
+
+        // //dynamic table creation
+        // function createTable() {
+        //     let container = document.getElementById('table-container');
+        //     if (container) {
+        //         let table = document.createElement('table');
+        //         for (let i = 0; i < 3; i++) {
+        //             let tr = document.createElement('tr');
+        //             for (let j = 0; j < 3; j++) {
+        //                 let td = document.createElement('td');
+        //                 td.textContent = Row ${i + 1}, Cell ${j + 1};
+        //                 tr.appendChild(td);
+        //             }
+        //             table.appendChild(tr);
+        //         }
+        //         container.appendChild(table);
+        //     }
+        // }
+
+        // createTable();
+
+        //disble button
+
+        // let btn = document.getElementById('submit-btn')
+
+        // function hid(){
+        //     btn.addEventListener('click' , ()=>{
+        //         btn.disabled = true
+        //     })
+        // }
+        // hid();
+
+        //text input event
+
+        let head = document.getElementById('dynamic-title')
+        let inpu = document.getElementById('title-input')
+
+        function hoyi(){
+            inpu.addEventListener('input' , ()=>{
+
+                head.innerText = inpu.value
+            })
+        }
+        hoyi()
+
+        //simple todo list
+        //modal window
+
+        document.getElementById('open-modal').addEventListener('click', function() {
+            let modal = document.getElementById('myModal');
+            modal.style.display = 'block';
+        });
+
+        document.querySelector('.close').addEventListener('click', function() {
+            let modal = document.getElementById('myModal');
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            let modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        //dynaic todo list
+        let todo = document.getElementById('todo');
+        document.getElementById("add").addEventListener('click', function(){
+            let task = document.createElement('h2');
+            task.innerText = document.getElementById("todo-input").value;
+            let btn = document.createElement('button');
+            btn.innerHTML = "delete";
+            btn.addEventListener('click', function(){
+                btn.remove();
+                task.remove();
+            });
+            todo.appendChild(task);
+            todo.appendChild(btn);
+        });
+
+        // let input = document.getElementById("title");
+        // input.addEventListener("keyup", function(event) {
+        //     console.log(input.value);
+        // });
+
+        function countDown() {
+            let bday = new Date('December 23, 2024 00:00:00');
+            let today = new Date()
+            let diff = bday - today;
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor(diff / (1000 * 60 * 60) % 24);
+            let minutes = Math.floor(diff / (1000 * 60) % 60);
+            let seconds = Math.floor(diff / 1000 % 60);
+            let count = `${days} days : ${hours} hours : ${minutes} minutes : ${seconds} seconds`
+            document.getElementById('countdown').innerText = count;
+        }
+        setInterval(countDown, 1000)
+    </script>
+</script>
+</html>
